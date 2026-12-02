@@ -81,12 +81,12 @@ Object.entries(collectionTitles).forEach(([category, collectionTitle]) => {
 // разделу «Архив». Номера соответствуют файлам archive-001.jpg — archive-160.jpg.
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
 const archiveCategoryByImage = {
-  fireplace: [...range(1, 25), ...range(27, 35), 101],
+  fireplace: [...range(1, 12), ...range(14, 18), ...range(20, 21), ...range(23, 25), ...range(27, 31), ...range(33, 35)],
   facade: [26, ...range(36, 57), 59, 60, ...range(61, 67), 70, 71, 73, 75, 76, 79, 80, ...range(87, 90), 94, 95, 100, 103, ...range(106, 108), 111, 113, 124, 125],
   stairs: [58, 68, 69, 72, 81, 82, 84, 85, 91, 97, 102, 104, 105, 109, 110, 112, ...range(119, 122), 126, 128, ...range(130, 131), ...range(136, 137), ...range(140, 141), 145, 146, 149, 154, ...range(157, 159)],
   porch: [74, 77, 78, 83, 86, 92, 96, 107, 129, 138, 147, 155, 160],
   tabletop: [93, 98, 99, 114, 116, 123, 127, 139, ...range(142, 144), 152],
-  panel: [115, ...range(117, 118), ...range(132, 134), 148, 150],
+  panel: [13, 22, 32, 115, ...range(117, 118), ...range(132, 134), 148, 150],
   bathroom: [135, 151, 153, 156]
 };
 const archiveTitles = {
@@ -105,10 +105,11 @@ const archiveLabel = {
 const archiveImageCategory = new Map(
   Object.entries(archiveCategoryByImage).flatMap(([category, images]) => images.map(image => [image, category]))
 );
-if (archiveImageCategory.size !== 160) throw new Error('Не все архивные фотографии распределены по категориям');
+const omittedArchivePhotos = [19, 101];
+const archiveImageNumbers = range(1, 160).filter(imageNumber => !omittedArchivePhotos.includes(imageNumber));
+if (archiveImageCategory.size !== archiveImageNumbers.length) throw new Error('Не все архивные фотографии распределены по категориям');
 const archiveStart = projects.length;
-const archiveWorks = Array.from({ length: 160 }, (_, index) => {
-  const imageNumber = index + 1;
+const archiveWorks = archiveImageNumbers.map(imageNumber => {
   const category = archiveImageCategory.get(imageNumber);
   return {
     title: archiveTitles[category],
@@ -124,7 +125,8 @@ projectFilters.insertAdjacentHTML('beforeend', `<button data-filter="project">П
 const projectFragment = document.createDocumentFragment();
 projects.slice(0, projectTitles.length).forEach((project, index) => {
   const card = document.createElement('article');
-  card.className = `product project${[13, 26].includes(index) ? ' fireplace' : ''}`;
+  const projectCategory = index === 13 ? 'fireplace' : index === 26 ? 'stairs' : '';
+  card.className = `product project${projectCategory ? ` ${projectCategory}` : ''}`;
   card.innerHTML = cardMarkup(project, index, 'Реализованный объект');
   projectFragment.append(card);
 });
