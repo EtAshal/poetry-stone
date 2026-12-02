@@ -1,0 +1,91 @@
+/* Brand and modal overrides loaded after the base stylesheet. */
+.poetry-logo {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 11px;
+  width: auto !important;
+  height: 52px !important;
+  overflow: visible !important;
+  font-family: var(--serif) !important;
+  font-size: 20px !important;
+  letter-spacing: .035em;
+  text-transform: none;
+}
+.poetry-logo img {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
+  object-fit: cover !important;
+  border: 1px solid #aa9680;
+  border-radius: 50%;
+}
+.poetry-logo span {
+  display: inline !important;
+  color: inherit !important;
+  font-size: 20px !important;
+  letter-spacing: .035em !important;
+  white-space: nowrap;
+}
+.poetry-logo:hover { opacity: .82; }
+
+/* Replace the generic graphic with a real marble surface on the first screen. */
+.hero-stone {
+  background: #e6d3bc url('/marble-hero.png') center / cover no-repeat;
+}
+.hero-stone::before,
+.hero-stone::after { display: none; }
+.hero-stone span,
+.stone-label { color: #2b2926; text-shadow: 0 1px 14px rgba(255,255,255,.55); }
+
+.modal-card { width: min(620px, calc(100% - 40px)); padding: 60px 64px; }
+.modal-close { right: 20px; top: 15px; font-size: 38px; }
+.modal-card .eyebrow { font-size: 13px; letter-spacing: .1em; }
+.modal-card h2 { font-size: clamp(56px, 4.2vw, 68px); line-height: .98; margin-top: 30px; }
+.request-for { margin: 27px 0 34px; font-size: 16px; line-height: 1.5; }
+.modal form label { margin-bottom: 22px; font-size: 12px; }
+.modal input { margin-top: 9px; padding: 14px 0; font-size: 19px; }
+.modal form .dark-button { min-height: 64px; margin-top: 19px; padding: 19px 25px; font-size: 17px; }
+.modal small { margin-top: 16px; font-size: 12px; line-height: 1.55; }
+.success { font-size: 25px; }
+
+.privacy-consent { display: flex !important; align-items: flex-start; gap: 10px; margin: 3px 0 0 !important; color: #716a61 !important; font: 12px/1.45 var(--sans) !important; text-transform: none !important; }
+.modal .privacy-consent input { flex: 0 0 auto; width: 16px; height: 16px; margin: 1px 0 0; padding: 0; accent-color: #292724; }
+.privacy-consent a, .privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.legal { padding: 60px 5.5vw; background: #e8dfd1; border-top: 1px solid var(--line); }
+.legal h2 { margin: 0 0 28px; font-size: clamp(32px, 3.2vw, 48px); font-weight: 400; }
+.legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 42px; max-width: 960px; }
+.legal-grid div { padding: 12px 0; border-top: 1px solid #c9bcaa; }
+.legal-grid dt { color: #746b61; font: 12px var(--mono); text-transform: uppercase; }
+.legal-grid dd { margin: 7px 0 0; font-size: 16px; line-height: 1.45; }
+.policy-wrap { max-width: 900px; margin: 0 auto; padding: 160px 5.5vw 100px; }
+.policy-wrap h1 { margin: 18px 0 10px; font: 400 clamp(42px, 6vw, 76px)/.98 var(--serif); letter-spacing: -.06em; }
+.policy-wrap h1 em { color: var(--gold); font-style: italic; }
+.policy-date { color: #746b61; margin-bottom: 65px; }
+.policy-wrap section { padding: 28px 0; border-top: 1px solid var(--line); }
+.policy-wrap h2 { margin: 0 0 14px; font: 400 28px var(--serif); }
+.policy-wrap p { max-width: 760px; font-size: 16px; line-height: 1.7; }
+.policy-wrap a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .poetry-logo { gap: 8px; height: 42px !important; font-size: 16px !important; }
+  .poetry-logo img { width: 37px !important; height: 37px !important; min-width: 37px !important; max-width: 37px !important; }
+  .poetry-logo span { font-size: 16px !important; }
+  .modal-card { width: min(100%, calc(100% - 24px)); padding: 42px 28px 34px; }
+  .modal-close { right: 14px; top: 9px; font-size: 34px; }
+  .modal-card h2 { margin-top: 24px; font-size: clamp(44px, 13vw, 56px); }
+  .modal-card .eyebrow { font-size: 12px; }
+  .request-for { margin: 22px 0 28px; font-size: 15px; }
+  .modal form label { margin-bottom: 18px; font-size: 11px; }
+  .modal input { padding: 12px 0; font-size: 17px; }
+  .modal form .dark-button { min-height: 58px; font-size: 16px; }
+  .modal small { font-size: 11px; }
+  .privacy-consent { gap: 8px; font-size: 11px !important; }
+  .legal { padding: 48px 24px; }
+  .legal-grid { grid-template-columns: 1fr; gap: 0; }
+  .legal-grid dd { font-size: 15px; }
+  .policy-wrap { padding: 120px 24px 70px; }
+  .policy-wrap h2 { font-size: 25px; }
+  .policy-wrap p { font-size: 15px; }
+}
