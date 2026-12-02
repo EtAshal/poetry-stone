@@ -53,6 +53,12 @@
 .privacy-consent { display: flex !important; align-items: flex-start; gap: 10px; margin: 3px 0 0 !important; color: #716a61 !important; font: 12px/1.45 var(--sans) !important; text-transform: none !important; }
 .modal .privacy-consent input { flex: 0 0 auto; width: 16px; height: 16px; margin: 1px 0 0; padding: 0; accent-color: #292724; }
 .privacy-consent a, .privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.analytics-consent { position: fixed; z-index: 20; right: 24px; bottom: 24px; max-width: 430px; padding: 20px; background: #282521; color: #fff; box-shadow: 0 12px 40px #0004; font: 14px/1.5 var(--sans); }
+.analytics-consent p { margin: 0 0 16px; }
+.analytics-consent a { color: #e2c29f; }
+.analytics-consent div { display: flex; gap: 10px; }
+.analytics-consent button { border: 1px solid #fff; background: #fff; color: #282521; padding: 10px 14px; font: 600 13px var(--sans); cursor: pointer; }
+.analytics-consent button[data-choice="no"] { background: transparent; color: #fff; }
 .legal { padding: 60px 5.5vw; background: #e8dfd1; border-top: 1px solid var(--line); }
 .legal h2 { margin: 0 0 28px; font-size: clamp(32px, 3.2vw, 48px); font-weight: 400; }
 .legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 42px; max-width: 960px; }
@@ -82,6 +88,7 @@
   .modal form .dark-button { min-height: 58px; font-size: 16px; }
   .modal small { font-size: 11px; }
   .privacy-consent { gap: 8px; font-size: 11px !important; }
+  .analytics-consent { right: 12px; bottom: 12px; left: 12px; max-width: none; }
   .legal { padding: 48px 24px; }
   .legal-grid { grid-template-columns: 1fr; gap: 0; }
   .legal-grid dd { font-size: 15px; }

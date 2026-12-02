@@ -1,9 +1,13 @@
 meta:
-  environment: static_web
+  environment: node
   toolchain:
     name: npm
     version: "20"
 
 build:
-  artifacts:
-    "dist/*": /
+  additionalCommands: npm run build
+
+run:
+  scriptName: server.js
+  containerPort: 3000
+  persistenceMount: /data

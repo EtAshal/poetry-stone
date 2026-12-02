@@ -41,7 +41,46 @@ document.querySelectorAll('.filters button').forEach(button => button.addEventLi
 }));
 loadMore.addEventListener('click', () => { expanded = !expanded; applyCatalogState(); if (!expanded) gallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 window.addEventListener('resize', applyCatalogState);
-form.addEventListener('submit', event => { event.preventDefault(); form.classList.add('sent'); });
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = form.querySelector('[type="submit"]');
+  submit.disabled = true;
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    const response = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, privacy: form.elements.privacy.checked }) });
+    if (!response.ok) throw new Error();
+    form.classList.add('sent');
+  } catch {
+    alert('Не удалось отправить заявку. Позвоните нам по номеру +7 (965) 408-79-15.');
+  } finally { submit.disabled = false; }
+});
+
+function visitorId() {
+  let id = localStorage.getItem('ps_visitor_id');
+  if (!id) { id = crypto.randomUUID(); localStorage.setItem('ps_visitor_id', id); }
+  return id;
+}
+function trackVisit() {
+  const utmSource = new URLSearchParams(location.search).get('utm_source') || '';
+  fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: visitorId(), path: location.pathname, referrer: document.referrer, utmSource }) }).catch(() => {});
+}
+function analyticsConsent() {
+  const choice = localStorage.getItem('ps_analytics_consent');
+  if (choice === 'yes') return trackVisit();
+  if (choice) return;
+  const banner = document.createElement('aside');
+  banner.className = 'analytics-consent';
+  banner.innerHTML = '<p>Мы используем анонимную статистику посещений, чтобы понимать, откуда приходят пользователи. <a href="/privacy.html">Подробнее</a></p><div><button data-choice="yes">Разрешить</button><button data-choice="no">Не сейчас</button></div>';
+  document.body.append(banner);
+  banner.addEventListener('click', event => {
+    const choice = event.target.dataset.choice;
+    if (!choice) return;
+    localStorage.setItem('ps_analytics_consent', choice);
+    banner.remove();
+    if (choice === 'yes') trackVisit();
+  });
+}
+analyticsConsent();
 
 const track = document.querySelector('.material-track');
 document.querySelector('.slider-control.prev').addEventListener('click', () => track.scrollBy({ left: -360, behavior: 'smooth' }));

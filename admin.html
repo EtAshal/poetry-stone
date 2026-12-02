@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Poetry Stone — админка</title>
+  <link rel="stylesheet" href="/src/admin.css"/>
+</head>
+<body>
+  <main class="admin-shell">
+    <header><a href="/">Poetry Stone</a><button id="logout" hidden>Выйти</button></header>
+    <section class="login-card" id="login-view"><p>Закрытый раздел</p><h1>Админка</h1><form id="login-form"><label>Логин<input name="user" required autocomplete="username"/></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"/></label><button>Войти</button><small id="login-error"></small></form></section>
+    <section id="dashboard" hidden><div class="dashboard-title"><div><p>Статистика сайта</p><h1>Заявки и посещения</h1></div><button id="refresh">Обновить</button></div><div class="metrics"><article><span>Заявки</span><strong id="leads-total">0</strong><small id="leads-today"></small></article><article><span>Посетители</span><strong id="visitors-total">0</strong><small id="visitors-today"></small></article></div><div class="admin-grid"><section><h2>Источники за 30 дней</h2><ul id="sources"></ul></section><section><h2>Последние заявки</h2><div class="leads-table"><table><thead><tr><th>Время</th><th>Имя</th><th>Телефон</th><th>Интерес</th></tr></thead><tbody id="leads"></tbody></table></div></section></div></section>
+  </main>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
