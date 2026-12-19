@@ -1,0 +1,6 @@
+.header-cta { border:0; background:transparent; cursor:pointer; }
+.dialog-phones { display:grid; justify-items:start; gap:8px; margin:-8px 0 12px; }
+.dialog-phone { display:block; width:max-content; padding-bottom:5px; border-bottom:1px solid currentColor; color:var(--ink); font:400 23px Prata,Georgia,serif; }
+.dialog-call-note { margin:0 0 25px; color:#6b645a; font-size:13px; line-height:1.5; }
+.privacy-consent { grid-template-columns:auto 1fr; align-items:start; gap:9px; color:#6b645a; font-size:12px !important; line-height:1.45; }
+.privacy-consent input { width:16px !important; margin:2px 0 0; padding:0 !important; border:0 !important; accent-color:#262421; }

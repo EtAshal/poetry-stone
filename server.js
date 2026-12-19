@@ -82,7 +82,7 @@ function sourceOf(referrer, utmSource) {
 }
 
 async function staticFile(request, response, pathname) {
-  const target = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const target = pathname === '/' ? 'concept.html' : pathname.replace(/^\/+/, '');
   const filename = path.resolve(publicDir, target);
   if (!filename.startsWith(publicDir)) return text(response, 403, 'Forbidden');
   try {
