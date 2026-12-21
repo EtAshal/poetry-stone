@@ -1,4 +1,5 @@
 import './category-interactions.css';
+import { startMetrika } from './metrika.js';
 
 const portfolio = (folder, count) => Array.from({ length: count }, (_, index) => `/category/${folder}/${String(index + 1).padStart(2, '0')}.jpg`);
 const featuredPortfolio = (folder, count, featured) => {
@@ -80,5 +81,5 @@ try {
 
 function visitorId() { let id = localStorage.getItem('ps_visitor_id'); if (!id) { id = crypto.randomUUID?.() || `ps-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`; localStorage.setItem('ps_visitor_id', id); } return id; }
 function trackVisit() { const utmSource = new URLSearchParams(location.search).get('utm_source') || ''; fetch('/api/visit', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ visitorId:visitorId(), path:location.pathname, referrer:document.referrer, utmSource }) }).catch(() => {}); }
-function analyticsConsent() { const choice = localStorage.getItem('ps_analytics_consent'); if (choice === 'yes') return trackVisit(); if (choice) return; const banner = document.createElement('aside'); banner.className = 'analytics-consent'; banner.innerHTML = '<p>Используем анонимную статистику посещений, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a></p><div><button data-choice="yes">Разрешить</button><button data-choice="no">Не сейчас</button></div>'; document.body.append(banner); banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') trackVisit(); }); }
+function analyticsConsent() { const choice = localStorage.getItem('ps_analytics_consent'); if (choice === 'yes') { startMetrika(); return trackVisit(); } if (choice) return; const banner = document.createElement('aside'); banner.className = 'analytics-consent'; banner.innerHTML = '<p>Используем анонимную статистику посещений, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a></p><div><button data-choice="yes">Разрешить</button><button data-choice="no">Не сейчас</button></div>'; document.body.append(banner); banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') { startMetrika(); trackVisit(); } }); }
 analyticsConsent();

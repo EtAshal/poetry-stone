@@ -1,3 +1,5 @@
+import { startMetrika } from './metrika.js';
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-nav');
 const dialog = document.querySelector('.request-dialog');
@@ -74,12 +76,12 @@ function trackVisit() {
 }
 function analyticsConsent() {
   const choice = localStorage.getItem('ps_analytics_consent');
-  if (choice === 'yes') return trackVisit();
+  if (choice === 'yes') { startMetrika(); return trackVisit(); }
   if (choice) return;
   const banner = document.createElement('aside');
   banner.className = 'analytics-consent';
   banner.innerHTML = '<p>Используем анонимную статистику посещений, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a></p><div><button data-choice="yes">Разрешить</button><button data-choice="no">Не сейчас</button></div>';
   document.body.append(banner);
-  banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') trackVisit(); });
+  banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') { startMetrika(); trackVisit(); } });
 }
 analyticsConsent();
