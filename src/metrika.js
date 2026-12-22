@@ -28,6 +28,16 @@ export function startMetrika() {
   });
 }
 
+export function trackMetrikaGoal(name, params = {}) {
+  try {
+    if (localStorage.getItem('ps_analytics_consent') !== 'yes') return;
+    startMetrika();
+    window.ym?.(counterId, 'reachGoal', name, params);
+  } catch {
+    // Keep the visitor flow working if analytics is unavailable.
+  }
+}
+
 try {
   if (localStorage.getItem('ps_analytics_consent') === 'yes') startMetrika();
 } catch {

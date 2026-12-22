@@ -1,5 +1,5 @@
 import './category-interactions.css';
-import { startMetrika } from './metrika.js';
+import { startMetrika, trackMetrikaGoal } from './metrika.js';
 
 const portfolio = (folder, count) => Array.from({ length: count }, (_, index) => `/category/${folder}/${String(index + 1).padStart(2, '0')}.jpg`);
 const featuredPortfolio = (folder, count, featured) => {
@@ -21,7 +21,6 @@ const categories = {
 };
 
 const category = categories[document.body.dataset.category] || categories.fasady;
-document.title = `${category.label} — Poetry Stone`;
 const otherCategories = Object.entries(categories)
   .filter(([slug]) => slug !== document.body.dataset.category)
   .map(([slug, item]) => `<a href="/${slug}/">${item.label}</a>`)
@@ -34,8 +33,8 @@ const gallery = category.images.map((src, index) => `
 
 document.querySelector('#category-app').innerHTML = `
   <header class="category-topbar">
-    <div class="category-topbar__left"><a class="category-logo" href="/concept.html#top" aria-label="Poetry Stone — главная"><img src="/brand/poetry-stone-mark.png" alt="" /><span>Poetry Stone</span></a><a class="category-home" href="/concept.html#directions"><span aria-hidden="true">←</span> На главную</a></div>
-    <nav class="category-nav" aria-label="Навигация"><a class="category-back" href="/concept.html#directions">Все направления</a></nav>
+    <div class="category-topbar__left"><a class="category-logo" href="/#top" aria-label="Poetry Stone — главная"><img src="/brand/poetry-stone-mark.png" alt="" /><span>Poetry Stone</span></a><a class="category-home" href="/#directions"><span aria-hidden="true">←</span> На главную</a></div>
+    <nav class="category-nav" aria-label="Навигация"><a class="category-back" href="/#directions">Все направления</a></nav>
     <div class="category-topbar__actions"><a class="category-instagram" href="https://www.instagram.com/poetry.stone?cnvx=MWhhczNoc3lxNXhudQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer nofollow" aria-label="Poetry Stone в Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><button class="category-contact" type="button" data-request-open>Обсудить проект</button></div>
   </header>
   <main>
@@ -68,7 +67,7 @@ viewer.addEventListener('pointerup', event => { if (Math.abs(event.clientX - poi
 document.querySelectorAll('[data-request-open]').forEach(button => button.addEventListener('click', openRequest));
 request.querySelector('.category-request__close').addEventListener('click', closeRequest);
 request.addEventListener('click', event => { if (event.target === request) closeRequest(); });
-request.querySelector('form').addEventListener('submit', async event => { event.preventDefault(); const form = event.currentTarget; const submit = form.querySelector('[type="submit"]'); submit.disabled = true; try { const fields = Object.fromEntries(new FormData(form)); const response = await fetch('/api/lead', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ name:fields.name, phone:fields.phone, privacy:fields.privacy === 'on', product:category.label }) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Не удалось отправить заявку.'); form.innerHTML = '<p class="category-request__success">Спасибо! Заявка принята. Мы перезвоним вам в ближайшее время.</p>'; } catch (error) { const message = document.createElement('p'); message.className = 'category-request__success'; message.textContent = `${error.message} Позвоните нам: +7 (965) 408-79-15.`; form.after(message); } finally { submit.disabled = false; } });
+request.querySelector('form').addEventListener('submit', async event => { event.preventDefault(); const form = event.currentTarget; const submit = form.querySelector('[type="submit"]'); submit.disabled = true; try { const fields = Object.fromEntries(new FormData(form)); const response = await fetch('/api/lead', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ name:fields.name, phone:fields.phone, privacy:fields.privacy === 'on', product:category.label }) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Не удалось отправить заявку.'); form.innerHTML = '<p class="category-request__success">Спасибо! Заявка принята. Мы перезвоним вам в ближайшее время.</p>'; trackMetrikaGoal('lead_submit_success', { category: category.label }); } catch (error) { const message = document.createElement('p'); message.className = 'category-request__success'; message.textContent = `${error.message} Позвоните нам: +7 (965) 408-79-15.`; form.after(message); } finally { submit.disabled = false; } });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeViewer(); closeRequest(); } if (viewer.classList.contains('shown') && event.key === 'ArrowLeft') showImage(currentIndex - 1); if (viewer.classList.contains('shown') && event.key === 'ArrowRight') showImage(currentIndex + 1); });
 try {
   if (!sessionStorage.getItem('poetry-stone-call-popup')) {
@@ -83,3 +82,4 @@ function visitorId() { let id = localStorage.getItem('ps_visitor_id'); if (!id) 
 function trackVisit() { const utmSource = new URLSearchParams(location.search).get('utm_source') || ''; fetch('/api/visit', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ visitorId:visitorId(), path:location.pathname, referrer:document.referrer, utmSource }) }).catch(() => {}); }
 function analyticsConsent() { const choice = localStorage.getItem('ps_analytics_consent'); if (choice === 'yes') { startMetrika(); return trackVisit(); } if (choice) return; const banner = document.createElement('aside'); banner.className = 'analytics-consent'; banner.innerHTML = '<p>Используем анонимную статистику посещений, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a></p><div><button data-choice="yes">Разрешить</button><button data-choice="no">Не сейчас</button></div>'; document.body.append(banner); banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') { startMetrika(); trackVisit(); } }); }
 analyticsConsent();
+document.querySelectorAll('a[href^="tel:"]').forEach(link => link.addEventListener('click', () => trackMetrikaGoal('phone_click', { phone: link.href.replace('tel:', '') })));

@@ -2,8 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://poetrystone.ru/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://poetrystone.ru/fasady/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/kaminy/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/lestnitsy/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/panno/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/podokonniki/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/stoleshnitsy/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/sanuzly/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/kryltso/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://poetrystone.ru/tsokol/</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

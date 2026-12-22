@@ -10,6 +10,7 @@ const dataDir = process.env.DATA_DIR || '/data';
 const dataFile = path.join(dataDir, 'poetry-stone.json');
 const port = Number(process.env.PORT || 3000);
 const maxBody = 50_000;
+const categoryPaths = new Set(['fasady', 'kaminy', 'lestnitsy', 'panno', 'podokonniki', 'stoleshnitsy', 'sanuzly', 'kryltso', 'tsokol']);
 
 async function database() {
   try {
@@ -34,6 +35,11 @@ function json(response, status, body) {
 function text(response, status, body) {
   response.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
   response.end(body);
+}
+
+function redirect(response, location) {
+  response.writeHead(301, { Location: location, 'Cache-Control': 'public, max-age=86400' });
+  response.end();
 }
 
 function parseCookies(request) {
@@ -155,6 +161,9 @@ const server = http.createServer(async (request, response) => {
       return json(response, 200, { leads: data.leads.slice(-200).reverse() });
     }
 
+    if (['GET', 'HEAD'].includes(request.method) && url.pathname === '/concept.html') return redirect(response, '/');
+    if (['GET', 'HEAD'].includes(request.method) && url.pathname === '/index.html') return redirect(response, '/');
+    if (['GET', 'HEAD'].includes(request.method) && categoryPaths.has(url.pathname.slice(1))) return redirect(response, `${url.pathname}/${url.search}`);
     if (url.pathname === '/admin') return staticFile(request, response, '/admin.html');
     return staticFile(request, response, url.pathname);
   } catch (error) {

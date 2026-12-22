@@ -1,4 +1,4 @@
-import { startMetrika } from './metrika.js';
+import { startMetrika, trackMetrikaGoal } from './metrika.js';
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-nav');
@@ -48,6 +48,7 @@ document.querySelector('#concept-lead-form')?.addEventListener('submit', async e
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Не удалось отправить заявку.');
     form.innerHTML = '<p class="sent-message">Спасибо! Заявка принята. Мы перезвоним вам в ближайшее время.</p>';
+    trackMetrikaGoal('lead_submit_success', { form: 'main' });
     note?.remove();
   } catch (error) {
     note.textContent = `${error.message} Позвоните нам: +7 (965) 408-79-15.`;
@@ -85,3 +86,4 @@ function analyticsConsent() {
   banner.addEventListener('click', event => { const choice = event.target.dataset.choice; if (!choice) return; localStorage.setItem('ps_analytics_consent', choice); banner.remove(); if (choice === 'yes') { startMetrika(); trackVisit(); } });
 }
 analyticsConsent();
+document.querySelectorAll('a[href^="tel:"]').forEach(link => link.addEventListener('click', () => trackMetrikaGoal('phone_click', { phone: link.href.replace('tel:', '') })));
