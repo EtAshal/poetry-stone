@@ -32,7 +32,15 @@ const categorySeoPlugin = {
 };
 
 export default defineConfig({
-  plugins: [categorySeoPlugin],
+  plugins: [categorySeoPlugin, {
+    name: 'site-icons',
+    transformIndexHtml() {
+      return [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48.png' }, injectTo: 'head' },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }, injectTo: 'head' }
+      ];
+    }
+  }],
   server: {
     headers: {
       'Cache-Control': 'no-store'
